@@ -69,8 +69,20 @@ button, input { font: inherit; }
 .orbit-one { width: 230px; height: 230px; }.orbit-two { width: 325px; height: 325px; }.orbit-three { width: 425px; height: 425px; opacity: .45; }
 .orbit-one::before, .orbit-two::after { position: absolute; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 15px var(--accent); content: ""; }
 .orbit-one::before { top: 21px; right: 33px; }.orbit-two::after { bottom: 39px; left: 28px; }
-.art-center { position: relative; z-index: 1; display: flex; align-items: center; gap: 16px; color: var(--accent); font-family: var(--mono); font-size: 73px; font-weight: 500; letter-spacing: -.14em; text-shadow: 0 0 32px rgb(122 162 247 / 30%); }
-.art-center span:nth-child(2) { color: var(--violet); font-size: 30px; letter-spacing: 0; }
+.art-flow { position: relative; z-index: 1; width: min(92%, 420px); }
+.art-flow svg { display: block; width: 100%; height: auto; overflow: visible; }
+.flow-base, .flow-new, .flow-entry-ring, .flow-flaw-ring, .flow-vector-ring, .flow-flaw-mark, .flow-dead-end, .flow-vector-arrow { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.flow-base { stroke: #6b739d; stroke-width: 2; stroke-dasharray: 5 7; }
+.flow-new { stroke: var(--accent); stroke-width: 3; filter: drop-shadow(0 0 9px rgb(122 162 247 / 55%)); }
+.flow-entry-ring { fill: #24283b; stroke: #a9b1d6; stroke-width: 2; }
+.flow-entry-dot { fill: #a9b1d6; }
+.flow-flaw-ring { fill: #24283b; stroke: var(--violet); stroke-width: 2; filter: drop-shadow(0 0 10px rgb(187 154 247 / 45%)); }
+.flow-flaw-mark { stroke: var(--violet); stroke-width: 2.5; }
+.flow-dead-end { stroke: #737aa2; stroke-width: 2; }
+.flow-vector-ring { fill: #24283b; stroke: var(--accent); stroke-width: 2; }
+.flow-vector-arrow { stroke: var(--accent); stroke-width: 2; }
+.flow-label { fill: #a9b1d6; font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .14em; }
+.flow-label-active { fill: var(--accent); }
 .focus-strip { display: flex; align-items: center; justify-content: space-between; gap: 30px; min-height: 81px; padding: 20px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .strip-label { color: var(--faint); white-space: nowrap; }
 .focus-list { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
@@ -132,7 +144,7 @@ button, input { font: inherit; }
 }
 @media (max-width: 650px) {
   .site-shell { width: min(100% - 36px, 1160px); }.site-header { flex-wrap: wrap; min-height: 100px; padding: 19px 0 13px; gap: 15px; }.site-nav { width: 100%; justify-content: space-between; gap: 8px; }.site-nav a { font-size: 11px; }
-  .hero { padding: 60px 0; gap: 38px; }.hero-copy h1, .page-intro h1 { font-size: clamp(35px, 8.5vw, 46px); }.hero-description { font-size: 15px; }.hero-art { min-height: 300px; }.orbit-three { width: 320px; height: 320px; }.orbit-two { width: 260px; height: 260px; }.orbit-one { width: 190px; height: 190px; }.art-center { font-size: 58px; }.art-top, .art-bottom { right: 22px; left: 22px; font-size: 8px; }
+  .hero { padding: 60px 0; gap: 38px; }.hero-copy h1, .page-intro h1 { font-size: clamp(35px, 8.5vw, 46px); }.hero-description { font-size: 15px; }.hero-art { min-height: 300px; }.orbit-three { width: 320px; height: 320px; }.orbit-two { width: 260px; height: 260px; }.orbit-one { width: 190px; height: 190px; }.art-top, .art-bottom { right: 22px; left: 22px; font-size: 8px; }
   .focus-strip { align-items: flex-start; flex-direction: column; gap: 13px; padding: 23px 0; }.focus-list { justify-content: flex-start; }.focus-list span { font-size: 10px; }
   .section { padding: 65px 0; }.section-heading { align-items: flex-start; }.section-heading .text-link { align-self: end; font-size: 11px; }.post-row { grid-template-columns: 34px minmax(0, 1fr); min-height: 0; gap: 14px; }.post-row-side { grid-column: 2; flex-direction: row; align-items: center; }.post-row-side span { font-size: 18px; }.post-row-content h2, .post-row-content h3 { font-size: 20px; }
   .about-preview, .about-grid { grid-template-columns: 1fr; gap: 25px; }.page-intro { min-height: 0; padding: 65px 0 70px; }.listing-section, .project-section { padding-top: 0; }.project-placeholder { grid-template-columns: 1fr; gap: 8px; padding: 32px; }.placeholder-symbol { font-size: 95px; }.project-placeholder h3 { font-size: 22px; }

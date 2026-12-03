@@ -5,16 +5,30 @@ description: Notes on security and systems
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero-copy">
     <p class="eyebrow"><span class="eyebrow-dot"></span> PERSONAL TECH JOURNAL <span class="eyebrow-line"></span> EST. 2026</p>
-    <!-- Home introduction: edit the headline and paragraph below. -->
-    <h1 id="hero-title">Ask a question.<br><em>Keep the evidence.</em></h1>
-    <p class="hero-description">Hi, I'm Igunis. I study security and systems, and I document the questions, experiments, and findings along the way.</p>
+    <h1 id="hero-title">Find the flaw<br><em>Rethink the attack</em></h1>
+    <p class="hero-description">I study security and systems to uncover vulnerabilities and explore unconventional attack paths</p>
     <div class="hero-actions"><a class="button button-primary" href="{{ '/writing/' | relative_url }}">Read the notes <span aria-hidden="true">↗</span></a><a class="button button-quiet" href="{{ '/about/' | relative_url }}">About me <span aria-hidden="true">→</span></a></div>
   </div>
   <div class="hero-art" aria-hidden="true">
     <div class="art-top"><span>FIELD NOTES / 001</span><span>IGUNIS</span></div>
     <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-orbit orbit-three"></div>
-    <div class="art-center"><span>?</span><span>→</span><span>!</span></div>
-    <div class="art-bottom"><span>OBSERVE</span><span>REPRODUCE</span><span>DOCUMENT</span></div>
+    <div class="art-flow">
+      <svg viewBox="0 0 420 240" focusable="false" aria-hidden="true">
+        <path class="flow-base" d="M75 153H178M202 153H342" />
+        <path class="flow-new" d="M202 153C252 153 236 73 323 73" />
+        <circle class="flow-entry-ring" cx="66" cy="153" r="11" />
+        <circle class="flow-entry-dot" cx="66" cy="153" r="3" />
+        <circle class="flow-flaw-ring" cx="190" cy="153" r="19" />
+        <path class="flow-flaw-mark" d="m184 153 4 4 8-9" />
+        <path class="flow-dead-end" d="m337 147 12 12m0-12-12 12" />
+        <circle class="flow-vector-ring" cx="337" cy="73" r="14" />
+        <path class="flow-vector-arrow" d="M331 73h12m-5-5 5 5-5 5" />
+        <text class="flow-label" x="66" y="194" text-anchor="middle">SURFACE</text>
+        <text class="flow-label" x="190" y="194" text-anchor="middle">FLAW</text>
+        <text class="flow-label flow-label-active" x="337" y="43" text-anchor="middle">NEW VECTOR</text>
+      </svg>
+    </div>
+    <div class="art-bottom"><span>DISCOVER</span><span>RETHINK</span><span>EXPLOIT</span></div>
   </div>
 </section>
 <!-- Interests: edit or add the spans below. -->
