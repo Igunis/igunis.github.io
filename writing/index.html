@@ -3,7 +3,60 @@ layout: default
 title: Writing
 description: Notes on security and systems
 ---
-<section class="page-intro"><p class="eyebrow"><span class="eyebrow-dot"></span> FIELD NOTES / WRITING</p><h1>Write it down.<br><em>Return to it later.</em></h1><p>Notes on what I read, test, and verify.</p></section>
-<section class="section listing-section" aria-label="Post list"><div class="list-heading"><span>ALL NOTES</span><span>{{ site.posts.size }} ENTRIES</span></div>
-  {% if site.posts.size > 0 %}<div class="post-list">{% for post in site.posts %}<a class="post-row" href="{{ post.url | relative_url }}"><div class="post-row-number">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</div><div class="post-row-content"><span class="post-row-category">{{ post.category | default: 'Notes' }}</span><h2>{{ post.title | escape }}</h2><p>{{ post.description | default: post.excerpt | strip_html | truncate: 120 }}</p></div><div class="post-row-side"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y.%m.%d' }}</time><span aria-hidden="true">↗</span></div></a>{% endfor %}</div>{% else %}<p class="empty-state">The first post is on its way.</p>{% endif %}
+<section class="page-intro">
+  <p class="eyebrow"><span class="eyebrow-dot"></span> FIELD NOTES / WRITING</p>
+  <h1>Write it down.<br><em>Return to it later.</em></h1>
+  <p>Notes on what I read, test, and verify.</p>
 </section>
+
+<section class="section listing-section" aria-label="Post list" data-writing-list>
+  <div class="writing-controls">
+    <div class="list-heading">
+      <span data-list-label>ALL NOTES</span>
+      <span data-entry-count>{{ site.posts.size }} ENTRIES</span>
+    </div>
+
+    <div class="category-filters" role="group" aria-label="Filter posts by category">
+      <button class="category-filter is-active" type="button" data-category="All" aria-pressed="true">
+        All <span>{{ site.posts.size }}</span>
+      </button>
+      {% assign sorted_categories = site.categories | sort %}
+      {% for category in sorted_categories %}
+        <button class="category-filter" type="button" data-category="{{ category[0] | escape }}" aria-pressed="false">
+          {{ category[0] | escape }} <span>{{ category[1].size }}</span>
+        </button>
+      {% endfor %}
+    </div>
+  </div>
+
+  {% if site.posts.size > 0 %}
+    <div class="post-list">
+      {% for post in site.posts %}
+        <a class="post-row" href="{{ post.url | relative_url }}" data-post-category="{{ post.category | default: 'Notes' | escape }}">
+          <div class="post-row-number" data-row-number>{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</div>
+          <div class="post-row-content">
+            <span class="post-row-category">{{ post.category | default: 'Notes' }}</span>
+            <h2>{{ post.title | escape }}</h2>
+            <p>{{ post.description | default: post.excerpt | strip_html | truncate: 120 }}</p>
+          </div>
+          <div class="post-row-side">
+            <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y.%m.%d' }}</time>
+            <span aria-hidden="true">↗</span>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+
+    <p class="empty-state" data-filter-empty hidden>No posts in this category yet.</p>
+    <nav class="pagination" aria-label="Post pages" data-pagination hidden>
+      <button class="pagination-arrow" type="button" data-page-prev aria-label="Previous page">← Prev</button>
+      <div class="pagination-pages" data-page-numbers></div>
+      <span class="pagination-status" data-page-status aria-live="polite"></span>
+      <button class="pagination-arrow" type="button" data-page-next aria-label="Next page">Next →</button>
+    </nav>
+  {% else %}
+    <p class="empty-state">The first post is on its way.</p>
+  {% endif %}
+</section>
+
+<script src="{{ '/assets/js/writing.js' | relative_url }}" defer></script>

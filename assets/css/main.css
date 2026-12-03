@@ -107,6 +107,21 @@ button, input { font: inherit; }
 .page-intro > p:last-child { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.8; }
 .listing-section, .project-section { padding-top: 0; border-top: 0; }
 .list-heading { display: flex; justify-content: space-between; padding-bottom: 18px; color: var(--faint); }
+.writing-controls { margin-bottom: 24px; }
+.category-filters { display: flex; flex-wrap: wrap; gap: 9px; padding: 18px 0 0; border-top: 1px solid var(--line); }
+.category-filter, .pagination button { border: 1px solid var(--line); background: transparent; color: var(--muted); font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .08em; cursor: pointer; transition: border-color .18s ease, background .18s ease, color .18s ease, transform .18s ease; }
+.category-filter { min-height: 38px; padding: 0 13px; }
+.category-filter span { margin-left: 5px; color: var(--faint); }
+.category-filter:hover, .category-filter.is-active, .pagination button:hover:not(:disabled), .pagination-page.is-active { border-color: var(--accent); background: var(--panel); color: var(--accent); }
+.category-filter:focus-visible, .pagination button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.post-row[hidden], .pagination[hidden], .empty-state[hidden] { display: none; }
+.pagination { display: grid; grid-template-columns: minmax(90px, 1fr) auto auto minmax(90px, 1fr); align-items: center; gap: 14px; padding-top: 28px; }
+.pagination button { min-height: 40px; padding: 0 13px; }
+.pagination-arrow:first-child { justify-self: start; }.pagination-arrow:last-child { justify-self: end; }
+.pagination button:disabled { cursor: not-allowed; opacity: .35; }
+.pagination-pages { display: flex; gap: 8px; }
+.pagination-page { min-width: 40px; }
+.pagination-status { color: var(--faint); font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: .1em; white-space: nowrap; }
 .empty-state { padding: 60px 0; border-top: 1px solid var(--line); color: var(--muted); }
 .project-placeholder { display: grid; grid-template-columns: 1fr 1.3fr; gap: 30px; align-items: center; min-height: 340px; padding: 52px; border: 1px solid var(--line); background: var(--panel); }
 .placeholder-symbol { color: #414868; font-family: var(--mono); font-size: clamp(90px, 14vw, 190px); font-weight: 400; letter-spacing: -.16em; line-height: 1; }
@@ -163,7 +178,7 @@ button, input { font: inherit; }
   .hero { padding: 60px 0; gap: 38px; }.hero-copy h1, .page-intro h1 { font-size: clamp(35px, 8.5vw, 46px); }.hero-description { font-size: 15px; }.hero-art { min-height: 300px; }.orbit-three { width: 320px; height: 320px; }.orbit-two { width: 260px; height: 260px; }.orbit-one { width: 190px; height: 190px; }.art-top, .art-bottom { right: 22px; left: 22px; font-size: 8px; }
   .focus-strip { align-items: flex-start; flex-direction: column; gap: 13px; padding: 23px 0; }.focus-list { justify-content: flex-start; }.focus-list span { font-size: 10px; }
   .section { padding: 65px 0; }.section-heading { align-items: flex-start; }.section-heading .text-link { align-self: end; font-size: 11px; }.post-row { grid-template-columns: 34px minmax(0, 1fr); min-height: 0; gap: 14px; }.post-row-side { grid-column: 2; flex-direction: row; align-items: center; }.post-row-side span { font-size: 18px; }.post-row-content h2, .post-row-content h3 { font-size: 20px; }
-  .about-preview { grid-template-columns: 1fr; gap: 25px; }.page-intro { min-height: 0; padding: 65px 0 70px; }.listing-section, .project-section { padding-top: 0; }.project-placeholder { grid-template-columns: 1fr; gap: 8px; padding: 32px; }.placeholder-symbol { font-size: 95px; }.project-placeholder h3 { font-size: 22px; }
+  .about-preview { grid-template-columns: 1fr; gap: 25px; }.page-intro { min-height: 0; padding: 65px 0 70px; }.listing-section, .project-section { padding-top: 0; }.category-filters { flex-wrap: nowrap; margin-right: -18px; padding-right: 18px; overflow-x: auto; scrollbar-width: thin; }.category-filter { flex: 0 0 auto; }.pagination { grid-template-columns: 1fr auto 1fr; gap: 8px; }.pagination-status { display: none; }.pagination button { padding: 0 10px; }.project-placeholder { grid-template-columns: 1fr; gap: 8px; padding: 32px; }.placeholder-symbol { font-size: 95px; }.project-placeholder h3 { font-size: 22px; }
   .about-resume { padding: 65px 0 80px; }.about-resume-content { display: block; }.about-resume-content > h1 { font-size: clamp(43px, 10vw, 60px); }.about-resume-content > h1 + p + p { margin-bottom: 56px; font-size: 17px; }.about-resume-content > h2 { padding: 25px 0 12px; }.about-resume-content > h2 + p, .about-resume-content > h2 + ul { padding: 0 0 28px; border-top: 0; }.about-resume-content li { padding-left: 76px; }.about-resume-content li strong { font-size: 16px; }
   .post-wrap { padding-top: 45px; padding-bottom: 70px; }.post-header { padding-top: 55px; }.prose { font-size: 15px; }.post-end { flex-direction: column; }.site-footer { flex-direction: column; padding-bottom: 36px; }
 }
