@@ -1,8 +1,8 @@
 title: Igunis
-description: 보안과 시스템을 공부하며 남기는 기술 기록
+description: Notes on security and systems
 url: https://igunis.github.io
 baseurl: ""
-lang: ko-KR
+lang: en
 timezone: Asia/Seoul
 markdown: kramdown
 permalink: /writing/:title/

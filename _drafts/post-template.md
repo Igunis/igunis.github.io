@@ -1,19 +1,19 @@
 ---
 layout: post
-title: "글 제목"
-description: "글의 핵심을 한 문장으로 적습니다."
+title: "Post title"
+description: "Summarize the main idea in one sentence."
 category: Notes
-tags: [태그]
+tags: [topic]
 ---
 
-## 질문
+## Question
 
-무엇을 확인하려 했는지 적습니다.
+What did you want to find out?
 
-## 확인 과정
+## Investigation
 
-참고한 자료, 실행한 명령, 관찰한 결과를 적습니다.
+Record the sources, commands, and observations that informed your conclusion.
 
-## 결론
+## Conclusion
 
-확인된 사실과 아직 남은 질문을 구분해 적습니다.
+Separate what you verified from what remains uncertain.
