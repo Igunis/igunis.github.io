@@ -6,5 +6,9 @@ lang: en
 timezone: Asia/Seoul
 markdown: kramdown
 permalink: /writing/:title/
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
 exclude:
   - README.md

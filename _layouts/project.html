@@ -1,0 +1,27 @@
+---
+layout: default
+---
+<article class="post-wrap project-wrap">
+  <a class="back-link" href="{{ '/projects/' | relative_url }}"><span aria-hidden="true">←</span> All projects</a>
+  <header class="post-header project-header">
+    <div class="eyebrow"><span class="eyebrow-dot"></span> {{ page.area | default: 'Project' }}</div>
+    <h1>{{ page.title | escape }}</h1>
+    {% if page.description %}<p class="post-lead">{{ page.description | escape }}</p>{% endif %}
+    <div class="post-meta">
+      {% if page.year %}<span>{{ page.year }}</span>{% endif %}
+      {% if page.status %}<span class="meta-divider" aria-hidden="true">/</span><span>{{ page.status }}</span>{% endif %}
+    </div>
+    {% if page.technologies.size > 0 %}
+      <div class="project-tags" aria-label="Technologies">
+        {% for technology in page.technologies %}<span>{{ technology }}</span>{% endfor %}
+      </div>
+    {% endif %}
+    {% if page.repo_url %}
+      <div class="project-header-actions">
+        <a class="button button-primary" href="{{ page.repo_url }}" target="_blank" rel="noopener noreferrer">View repository <span aria-hidden="true">↗</span></a>
+      </div>
+    {% endif %}
+  </header>
+  <div class="prose">{{ content }}</div>
+  <div class="post-end"><span>END OF PROJECT <span aria-hidden="true">↗</span></span><a href="{{ '/projects/' | relative_url }}">Back to projects →</a></div>
+</article>

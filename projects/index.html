@@ -3,5 +3,44 @@ layout: default
 title: Projects
 description: Projects and public work by Igunis
 ---
-<section class="page-intro"><p class="eyebrow"><span class="eyebrow-dot"></span> SELECTED WORK / PROJECTS</p><h1>What I build.<br><em>How I verify it.</em></h1><p>A place for projects I can share, with their goals, process, and results.</p></section>
-<section class="section project-section" aria-labelledby="project-title"><div class="section-heading"><div><p class="section-kicker">01 / PROJECTS</p><h2 id="project-title">Projects</h2></div></div><div class="project-placeholder"><div class="placeholder-symbol" aria-hidden="true">{ }</div><div><p class="placeholder-label">WORK IN PROGRESS</p><h3>I'm preparing projects to share.</h3><p>When the repositories and writeups are ready, I'll add the background, my contribution, and the results I could verify.</p><a class="text-link" href="https://github.com/Igunis" target="_blank" rel="noopener noreferrer">View on GitHub <span aria-hidden="true">↗</span></a></div></div></section>
+<section class="page-intro">
+  <p class="eyebrow"><span class="eyebrow-dot"></span> SELECTED WORK / PROJECTS</p>
+  <h1>What I build.<br><em>How I verify it.</em></h1>
+  <p>Projects in security and systems, with their goals, methods, and limits.</p>
+</section>
+
+<section class="section project-section" aria-labelledby="project-title">
+  <div class="section-heading">
+    <div>
+      <p class="section-kicker">01 / PROJECTS</p>
+      <h2 id="project-title">Projects</h2>
+    </div>
+  </div>
+
+  {% assign projects = site.projects | sort: 'order' %}
+  {% if projects.size > 0 %}
+    <div class="project-list">
+      {% for project in projects %}
+        <article class="project-card">
+          <div class="project-card-number">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</div>
+          <div class="project-card-content">
+            <p class="project-card-label">{{ project.area | default: 'Systems' }}{% if project.year %} · {{ project.year }}{% endif %}</p>
+            <h3><a href="{{ project.url | relative_url }}">{{ project.title | escape }}</a></h3>
+            <p class="project-card-description">{{ project.description | escape }}</p>
+            {% if project.technologies.size > 0 %}
+              <div class="project-tags" aria-label="Technologies">
+                {% for technology in project.technologies %}<span>{{ technology }}</span>{% endfor %}
+              </div>
+            {% endif %}
+          </div>
+          <div class="project-card-actions">
+            <a href="{{ project.url | relative_url }}">Details <span aria-hidden="true">→</span></a>
+            {% if project.repo_url %}<a href="{{ project.repo_url }}" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>{% endif %}
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="empty-state">The first project is on its way.</p>
+  {% endif %}
+</section>
